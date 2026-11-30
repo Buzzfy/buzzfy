@@ -1,7 +1,11 @@
 ---
 name: get-started
 description: Connect or reconnect Instagram to Buzzfy, or fix a connection that fails. Use when the user wants to connect their Instagram, asks what Buzzfy can see or do on their account, or says connecting failed, got stuck, connected the wrong account, or a Buzzfy tool asked them to reconnect.
+metadata:
+  version: "1.0.0"
 ---
+
+<!-- Generated from src/lib/workflows/guide-skills.ts in Buzzfy's app repo by scripts/write-plugin-skills.ts. Edit it there, not here. -->
 
 # Get connected
 

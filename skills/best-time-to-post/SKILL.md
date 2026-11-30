@@ -1,6 +1,8 @@
 ---
 name: best-time-to-post
 description: Find the user's best time to post on Instagram from when their own followers are online and how their own posts did by publish hour, in their time zone, and turn it into one posting window and three slots for this week. Use when the user asks what time or which days are best to post, or why their posting time matters. To publish, schedule or queue a post, use publish-and-schedule instead.
+metadata:
+  version: "1.0.0"
 ---
 
 <!-- Generated from src/lib/workflows/catalog.ts in Buzzfy's app repo by scripts/write-plugin-skills.ts. Edit it there, not here. -->

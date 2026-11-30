@@ -1,6 +1,8 @@
 ---
 name: comment-analysis
 description: Read every comment on the user's Instagram posts from a period they choose (it asks which), sort each one by mood, type and topic, and turn it into a designed PDF report with positive and negative rates, topics and sub-topics, complaints ranked by people affected, product feedback, frequent questions, how well the user replies and the comments still waiting. Use when the user asks what people say in their comments, for comment or sentiment analysis, customer feedback from Instagram, or what their audience complains about or asks for. To answer comments and DMs, use answer-comments-and-dms instead.
+metadata:
+  version: "1.0.0"
 ---
 
 <!-- Generated from src/lib/workflows/catalog.ts in Buzzfy's app repo by scripts/write-plugin-skills.ts. Edit it there, not here. -->

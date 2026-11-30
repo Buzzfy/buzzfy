@@ -1,6 +1,8 @@
 ---
 name: instagram-audit
 description: Audit the user's Instagram with their real numbers and turn it into a designed PDF report with a plan for this week. Use when the user asks for an Instagram audit, review or report of their account. For a quick question about one post or reel, use the Buzzfy tools directly instead.
+metadata:
+  version: "1.0.0"
 ---
 
 <!-- Generated from src/lib/workflows/catalog.ts in Buzzfy's app repo by scripts/write-plugin-skills.ts. Edit it there, not here. -->

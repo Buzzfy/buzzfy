@@ -1,6 +1,8 @@
 ---
 name: reel-ideas
 description: Find reels that already worked in the user's niche in Buzzfy's reel library and turn them into 5 reel ideas for their account, each with 3 opening lines and the reel it builds on. Use when the user asks what to post, wants reel ideas, content ideas or inspiration, or asks what is working in their niche right now. To check one reel or opening line, use reel-checkup instead.
+metadata:
+  version: "1.0.0"
 ---
 
 <!-- Generated from src/lib/workflows/catalog.ts in Buzzfy's app repo by scripts/write-plugin-skills.ts. Edit it there, not here. -->
