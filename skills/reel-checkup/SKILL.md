@@ -1,7 +1,11 @@
 ---
 name: reel-checkup
 description: Check a reel against Buzzfy's research on what makes reels perform. Use when the user asks why a reel flopped or worked, wants feedback on a posted reel, or wants a reel idea, opening line or caption checked before posting.
+metadata:
+  version: "1.0.0"
 ---
+
+<!-- Generated from src/lib/workflows/guide-skills.ts in Buzzfy's app repo by scripts/write-plugin-skills.ts. Edit it there, not here. -->
 
 # Reel checkup
 

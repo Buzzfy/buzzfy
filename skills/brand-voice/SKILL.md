@@ -1,6 +1,8 @@
 ---
 name: brand-voice
 description: Learn how the user's Instagram account writes (its brand voice) from its own recent DM replies and comment replies, leaving out auto-replies, and build a tone-only voice profile with separate DM and comment tone. Then draft replies in that voice. Use when the user asks how their brand sounds, wants replies or captions in their own voice or tone, wants a tone of voice guide, or before drafting DMs or comment replies for them. It sets tone only, so facts come from the user or the conversation. To answer the waiting comments and DMs themselves, use answer-comments-and-dms.
+metadata:
+  version: "1.0.0"
 ---
 
 <!-- Generated from src/lib/workflows/catalog.ts in Buzzfy's app repo by scripts/write-plugin-skills.ts. Edit it there, not here. -->

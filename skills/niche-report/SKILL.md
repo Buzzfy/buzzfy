@@ -1,6 +1,8 @@
 ---
 name: niche-report
 description: Work out the user's Instagram niche, pull Buzzfy's niche report on the most-played reels in it, check the user's own reels against it and turn it into a designed PDF report. It shows what goes viral in their niche, which winning patterns they already use, which they don't, and the mistakes costing them views. Use when the user asks what works or goes viral in their niche, how they compare with top creators in their niche, or what they're doing wrong for their niche.
+metadata:
+  version: "1.0.0"
 ---
 
 <!-- Generated from src/lib/workflows/catalog.ts in Buzzfy's app repo by scripts/write-plugin-skills.ts. Edit it there, not here. -->

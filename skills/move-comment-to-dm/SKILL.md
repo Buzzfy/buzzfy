@@ -1,6 +1,8 @@
 ---
 name: move-comment-to-dm
 description: Find the comment-to-DM automations already running on the user's Instagram (ManyChat or any other tool) from their captions, comments and DMs, and rebuild them as Buzzfy automations, saved paused, tested, then switched on once the old tool is off. Use when the user wants to move, migrate, copy or switch their comment-to-DM or keyword DM automations to Buzzfy, or asks to replace ManyChat. To create one new automation from scratch, use the Buzzfy tools directly instead.
+metadata:
+  version: "1.0.0"
 ---
 
 <!-- Generated from src/lib/workflows/catalog.ts in Buzzfy's app repo by scripts/write-plugin-skills.ts. Edit it there, not here. -->

@@ -1,7 +1,11 @@
 ---
 name: answer-comments-and-dms
 description: Find Instagram comments and DMs waiting for a reply and answer them in the creator's voice, with the user's approval. Use when the user asks what people are saying, which comments or messages are unanswered, or asks to reply to comments or DMs.
+metadata:
+  version: "1.0.0"
 ---
+
+<!-- Generated from src/lib/workflows/guide-skills.ts in Buzzfy's app repo by scripts/write-plugin-skills.ts. Edit it there, not here. -->
 
 # Answer comments and DMs
 
