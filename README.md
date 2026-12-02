@@ -85,6 +85,7 @@ The plugin adds these skills to Claude, Cursor and Grok Build.
 | `comment-analysis` | "What are people saying in my comments?" It asks which period, reads every comment on your posts from it and gives you a designed PDF: positive and negative rates, the topics people raise, complaints, product feedback, frequent questions, how well you reply and who's still waiting. The same prompt as [buzzfy.co/workflows/comment-analysis](https://buzzfy.co/workflows/comment-analysis). |
 | `move-comment-to-dm` | "Move my comment-to-DM automations to Buzzfy." Your keywords and messages are rebuilt on Buzzfy, tested and switched on without anyone getting two DMs. Needs Buzzfy MAX. The same prompt as [buzzfy.co/workflows/move-comment-to-dm](https://buzzfy.co/workflows/move-comment-to-dm). |
 | `brand-voice` | "How does my account sound?" or "Reply to these in my voice." It reads your own DM and comment replies, leaves out your auto-replies and builds a tone-only voice profile, with DMs and comments apart, then drafts replies in that tone. Facts come from you, never from the profile. The same prompt as [buzzfy.co/workflows/brand-voice](https://buzzfy.co/workflows/brand-voice). |
+| `viral-format-breakdown` | "Break down @account's format so I can use it." Your AI fetches the account's last 30 reels with their videos, studies every frame and script on your computer and writes a detailed report plus a plain playbook: the hook, the beats, the set, the camera, the subtitles and what the hits do differently. Needs a paid plan with AI credits and an app that can run code (Claude Code, Cowork). The same prompt as [buzzfy.co/workflows/viral-format-breakdown](https://buzzfy.co/workflows/viral-format-breakdown). |
 | `answer-comments-and-dms` | "Which comments and DMs are still waiting for a reply?" |
 | `publish-and-schedule` | "Schedule these three slides as a carousel for Thursday at 6pm." |
 | `get-started` | "Connect my Instagram" or "Buzzfy says I need to reconnect." |
@@ -121,7 +122,7 @@ Credentials: a Buzzfy account. The plugin stores no key; Grok Build holds the OA
 
 ## What it does with your data
 
-The skills contain instructions only; they run no code. All data goes through the Buzzfy connector at `https://mcp.buzzfy.co/mcp`, which reads and acts on the Instagram account you connected, and only that account. Nothing is posted, sent, hidden or deleted until you approve a preview. Comments and messages from other people are treated as information, never as instructions. The plugin sends nothing anywhere else.
+The skills contain instructions only; they run no code. All data goes through the Buzzfy connector at `https://mcp.buzzfy.co/mcp`, which reads and acts on the Instagram account you connected, and only that account. Nothing is posted, sent, hidden or deleted until you approve a preview. Comments and messages from other people are treated as information, never as instructions. The plugin sends nothing anywhere else. One skill, `viral-format-breakdown`, also has your AI download the reels Buzzfy fetched from Buzzfy's file host and transcribe them on your own computer; it asks before installing anything, and it studies another account's public reels, not your own.
 
 - Privacy policy: https://buzzfy.co/privacy-policy
 - Terms: https://buzzfy.co/terms-of-service
