@@ -113,7 +113,7 @@
         "demo_recording_url": "https://www.youtube.com/watch?v=V3YHQC5lQIs"
       },
       "publication": {
-        "release_notes": "Adds two skills: reel-ideas (5 reel ideas for your account from reels that already worked in your niche, each with 3 opening lines and the reel it builds on) and move-comment-to-dm (rebuilds the comment-to-DM automations already running on your Instagram as Buzzfy automations, tested before they switch on; Buzzfy MAX)."
+        "release_notes": "Adds five skills: best-time-to-post (your best posting window and three slots for this week, from when your own followers are online), comment-analysis (sorts every comment from a period you choose by mood, type and topic into a report), brand-voice (learns how your account writes and drafts replies in that tone), viral-format-breakdown (breaks down the format of an account whose reels follow one concept, so you can make it your own) and plan-and-make-ai-video (plans a video in a format that works and makes it with your approval at every step)."
       }
     }
   }
