@@ -11,9 +11,8 @@ const versioned = [
   ".claude-plugin/plugin.json",
   ".cursor-plugin/plugin.json",
   ".grok-plugin/plugin.json",
-  ".codex-plugin/plugin.json",
 ];
-const required = new Set(versioned.slice(0, 4));
+const required = new Set(versioned);
 
 function readJson(path) {
   try {
