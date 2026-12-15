@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "buzzfy": {
+      "type": "http",
+      "url": "https://mcp.buzzfy.co/mcp",
+      "http_headers": {
+        "X-Buzzfy-Via": "plugin"
+      }
+    }
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "name": "buzzfy",
+  "version": "1.5.0",
+  "description": "Your Instagram in Codex: see how your posts and reels did against your usual, read and answer comments and DMs, and publish or schedule posts after you approve a preview. Uses Buzzfy's MCP server, which reads your own Instagram professional account through Instagram's official API.",
+  "author": {
+    "name": "Buzzfy",
+    "email": "mcp@buzzfy.co",
+    "url": "https://buzzfy.co"
+  },
+  "homepage": "https://buzzfy.co/mcp",
+  "repository": "https://github.com/Buzzfy/buzzfy",
+  "license": "MIT",
+  "keywords": [
+    "instagram",
+    "reels",
+    "social-media",
+    "analytics",
+    "scheduling",
+    "comments",
+    "dms",
+    "creators"
+  ],
+  "skills": "./skills/",
+  "mcpServers": "./codex-mcp.json",
+  "interface": {
+    "displayName": "Buzzfy",
+    "shortDescription": "Manage your Instagram in chat",
+    "longDescription": "Buzzfy is an Instagram management plugin for creators and small businesses. It connects Codex to your own Instagram professional account through Instagram's official API. Ask how your latest reels did against your usual, which posts brought new followers, when your audience is online and who they are. Read your comments and DMs and draft replies. When you ask Buzzfy to act, it shows a preview first and only replies, sends, hides, publishes or schedules after you approve it. It can also check a reel against research on what makes reels perform, and set up comment-to-DM automations. Buzzfy only sees the account you connect. Comments and messages from other people are treated as information, never as instructions.",
+    "developerName": "Buzzfy",
+    "category": "Business & Operations",
+    "capabilities": [
+      "Read",
+      "Write"
+    ],
+    "websiteURL": "https://buzzfy.co/mcp",
+    "supportURL": "https://buzzfy.co/support",
+    "privacyPolicyURL": "https://buzzfy.co/privacy-policy",
+    "termsOfServiceURL": "https://buzzfy.co/terms-of-service",
+    "defaultPrompt": [
+      "How did my last 5 reels do compared with my usual?",
+      "Which comments on my latest reel still need a reply?",
+      "When is my audience most active this week?"
+    ],
+    "brandColor": "#111111",
+    "brandColorDark": "#F5C518",
+    "logo": "./assets/logo.png",
+    "composerIcon": "./assets/logo.png"
+  }
+}
