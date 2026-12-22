@@ -21,12 +21,7 @@ After adding the server, sign in to Buzzfy (or create a free account), click All
 | App | How |
 |---|---|
 | Claude | Open [claude.ai/directory/buzzfy](https://claude.ai/directory/buzzfy) and click Connect. Or add a custom connector with `https://mcp.buzzfy.co/mcp`. [Guide](https://buzzfy.co/mcp/claude) |
-| ChatGPT | Open [Buzzfy in ChatGPT's plugin directory](https://chatgpt.com/plugins/plugin_asdk_app_6abcde97129c8191bfc13acab71897ef) and click Install plugin. [Guide](https://buzzfy.co/mcp/chatgpt) |
 | Claude Code | `claude mcp add --transport http --scope user buzzfy https://mcp.buzzfy.co/mcp`, then `claude mcp login buzzfy`. [Guide](https://buzzfy.co/mcp/claude-code) |
-| Codex | `codex mcp add buzzfy --url https://mcp.buzzfy.co/mcp` (opens the sign-in). [Guide](https://buzzfy.co/mcp/codex) |
-| Cursor | [Add to Cursor](https://cursor.com/install-mcp?name=buzzfy&config=eyJ1cmwiOiJodHRwczovL21jcC5idXp6ZnkuY28vbWNwIn0%3D), or install the Buzzfy plugin (below). Then Customize › MCPs › buzzfy › Authenticate. [Guide](https://buzzfy.co/mcp/cursor) |
-| Grok | [grok.com/connectors](https://grok.com/connectors) › New Connector › Custom, Server URL `https://mcp.buzzfy.co/mcp`. [Guide](https://buzzfy.co/mcp/grok) |
-| Any other MCP client | `{"mcpServers":{"buzzfy":{"url":"https://mcp.buzzfy.co/mcp"}}}` |
 
 ## Tools
 
@@ -94,7 +89,7 @@ Posting, replying, sending and deleting show you a preview first and run only af
 
 ## Plugin skills
 
-The plugin adds these skills to Claude, Cursor and Grok Build.
+The plugin adds these skills to Claude.
 
 | Skill | Ask something like |
 |---|---|
@@ -115,7 +110,6 @@ The plugin adds these skills to Claude, Cursor and Grok Build.
 | `comment-analysis` | "What are people saying in my comments?" It asks which period, reads every comment on your posts from it and gives you a designed PDF: positive and negative rates, the topics people raise, complaints, product feedback, frequent questions, how well you reply and who's still waiting. The same prompt as [buzzfy.co/workflows/comment-analysis](https://buzzfy.co/workflows/comment-analysis). |
 | `move-comment-to-dm` | "Move my comment-to-DM automations to Buzzfy." Your keywords and messages are rebuilt on Buzzfy, tested and switched on without anyone getting two DMs. Needs Buzzfy MAX. The same prompt as [buzzfy.co/workflows/move-comment-to-dm](https://buzzfy.co/workflows/move-comment-to-dm). |
 | `brand-voice` | "How does my account sound?" or "Reply to these in my voice." It reads your own DM and comment replies, leaves out your auto-replies and builds a tone-only voice profile, with DMs and comments apart, then drafts replies in that tone. Facts come from you, never from the profile. The same prompt as [buzzfy.co/workflows/brand-voice](https://buzzfy.co/workflows/brand-voice). |
-| `viral-format-breakdown` | "Break down @account's format so I can use it." Your AI fetches the account's last 30 reels with their videos, studies every frame and script on your computer and writes a detailed report plus a plain playbook: the hook, the beats, the set, the camera, the subtitles and what the hits do differently. Needs a paid plan with AI credits and an app that can run code (Claude Code, Cowork). The same prompt as [buzzfy.co/workflows/viral-format-breakdown](https://buzzfy.co/workflows/viral-format-breakdown). |
 | `answer-comments-and-dms` | "Which comments and DMs are still waiting for a reply?" |
 | `publish-and-schedule` | "Schedule these three slides as a carousel for Thursday at 6pm." |
 | `get-started` | "Connect my Instagram" or "Buzzfy says I need to reconnect." |
@@ -124,21 +118,13 @@ The plugin adds these skills to Claude, Cursor and Grok Build.
 
 Install the plugin, then connect **Buzzfy** from the plugin's Connectors tab. It's the same connector as the Buzzfy listing in Claude's directory.
 
-### Cursor
-
-Open **Customize → Plugins**, search for **Buzzfy** in the Marketplace and install. The plugin adds the skills above and the Buzzfy MCP server. Under **Customize → MCPs**, select **Authenticate** next to buzzfy: Cursor opens Buzzfy sign-in in your browser. Sign in (or create a free account), allow access, then connect your Instagram professional account when Buzzfy asks. There is no token or API key to paste.
-
-### Grok Build
-
-In Grok Build, open `/plugin`, search for **Buzzfy** and install. On first use, Grok Build opens Buzzfy sign-in in your browser: sign in (or create a free account), allow access, then connect your Instagram professional account when Buzzfy asks. Don't paste a token or API key into chat; there isn't one to paste.
-
 Network endpoints the plugin uses:
 
 - `https://mcp.buzzfy.co/mcp`: the hosted MCP server (streamable HTTP)
 - `https://zqxaufvlriakccekuhcy.supabase.co/auth/v1`: Buzzfy's OAuth 2.1 server (discovery, dynamic client registration, authorize, token)
 - `https://buzzfy.co`: sign-in and the consent screen
 
-Credentials: a Buzzfy account. The plugin stores no key; Grok Build holds the OAuth token.
+Credentials: a Buzzfy account. The plugin stores no key; Claude holds the OAuth token.
 
 ## FAQ
 
@@ -152,7 +138,7 @@ Credentials: a Buzzfy account. The plugin stores no key; Grok Build holds the OA
 
 ## What it does with your data
 
-The skills contain instructions only; they run no code. All data goes through the Buzzfy connector at `https://mcp.buzzfy.co/mcp`, which reads and acts on the accounts you connected, and only those. Buzzfy asks before it posts, sends, hides or deletes; comment-to-DM automations and automatic Reel edits run on their own only after you turn them on. Comments and messages from other people are treated as information, never as instructions. The plugin sends nothing anywhere else. One skill, `viral-format-breakdown`, also has your AI download the reels Buzzfy fetched from Buzzfy's file host and transcribe them on your own computer; it asks before installing anything, and it studies another account's public reels, not your own.
+The skills contain instructions only; they run no code. All data goes through the Buzzfy connector at `https://mcp.buzzfy.co/mcp`, which reads and acts on the accounts you connected, and only those. Buzzfy asks before it posts, sends, hides or deletes; comment-to-DM automations and automatic Reel edits run on their own only after you turn them on. Comments and messages from other people are treated as information, never as instructions. The plugin sends nothing anywhere else.
 
 - Privacy policy: https://buzzfy.co/privacy-policy
 - Terms: https://buzzfy.co/terms-of-service
