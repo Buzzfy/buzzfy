@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "buzzfy",
-  "version": "1.5.0",
-  "description": "Your Instagram in ChatGPT: see how your posts and reels did against your usual, read and answer comments and DMs, and publish or schedule posts after you approve a preview. Uses Buzzfy's MCP server, which reads your own Instagram professional account through Instagram's official API.",
+  "version": "1.6.0",
+  "description": "Social media management tool and scheduler for Instagram, TikTok and YouTube. Track analytics, engagement and post performance for your accounts, plan and schedule social media posts, Reels, YouTube Shorts and videos, see your content calendar, make thumbnails, cross-post videos across channels, and reply to Instagram DMs and to Instagram and TikTok comments after you approve, with Buzzfy.",
   "author": {
     "name": "Buzzfy",
     "email": "mcp@buzzfy.co",
@@ -13,20 +13,37 @@
   "license": "MIT",
   "keywords": [
     "instagram",
-    "reels",
-    "social-media",
-    "analytics",
-    "scheduling",
-    "comments",
-    "dms",
+    "instagram reels",
+    "instagram analytics",
+    "instagram scheduler",
+    "instagram dm",
+    "instagram comments",
+    "dm automation",
+    "trial reels",
+    "reel ideas",
+    "tiktok",
+    "tiktok analytics",
+    "tiktok scheduler",
+    "tiktok trends",
+    "youtube",
+    "youtube shorts",
+    "youtube analytics",
+    "youtube thumbnails",
+    "youtube scheduler",
+    "social media",
+    "social media management",
+    "social media scheduler",
+    "social media analytics",
+    "content calendar",
+    "post scheduler",
     "creators"
   ],
   "extensions": {
     "com.openai": {
       "interface": {
-        "displayName": "Buzzfy",
-        "shortDescription": "Manage your Instagram in chat",
-        "longDescription": "Buzzfy is an Instagram management plugin for creators and small businesses. It connects ChatGPT to your own Instagram professional account through Instagram's official API. Ask how your latest reels did against your usual, which posts brought new followers, when your audience is online and who they are. Read your comments and DMs and draft replies. When you ask Buzzfy to act, it shows a preview first and only replies, sends, hides, publishes or schedules after you approve it. It can also check a reel against research on what makes reels perform, and set up comment-to-DM automations. Buzzfy only sees the account you connect. Comments and messages from other people are treated as information, never as instructions.",
+        "displayName": "Buzzfy Social Media Management",
+        "shortDescription": "For Instagram, TikTok, YouTube",
+        "longDescription": "Buzzfy is a social media management tool and scheduler for Instagram, TikTok and YouTube inside ChatGPT. Use it for social media scheduling, posting and publishing, to get insights on what works, answer comments and DMs, and make thumbnails and videos.\n\nInstagram\n- Instagram analytics: compare your latest posts and Reels with your usual reach, views, saves, shares and new followers.\n- Publish or schedule Reels, photos, carousels and Stories.\n- Find comments and DMs that still need a reply, draft answers in your voice and send them.\n- DM automation: send your link by DM to people who comment a keyword.\n- See why a Reel worked or flopped, and get Reel ideas from what already works in your niche.\n- Test new edits of your own Reels as trial reels.\n- See who your followers are and the best time to post.\n\nTikTok\n- TikTok analytics: views, likes, comments and shares for your videos.\n- Post or schedule TikTok videos and photo posts, or send a draft to your TikTok inbox.\n- Read, answer, like or hide comments.\n- Find popular songs cleared for commercial use, and hashtag ideas.\n- See your followers' age, gender, countries and active hours, where TikTok shares them.\n\nYouTube\n- YouTube analytics: views, watch time, subscribers, traffic sources and the searches that bring viewers.\n- See where viewers stop watching, and compare your Shorts with your long videos.\n- Post or schedule a video with its title, tags and thumbnail.\n- Make a thumbnail with AI, set it on a video or Short, and see its click rate.\n- Read your comments and playlists, and look up public videos and channels for ideas.\n\nOther platforms\n- Post videos to Facebook Pages, Threads, LinkedIn and Bluesky.\n- Cross-post an Instagram Reel to TikTok or YouTube.\n- Plan a week of posts and see your content calendar.\n\nYou stay in control\nBuzzfy shows a preview and asks before it posts, replies, sends or deletes. Keyword DMs and automatic Reel edits run on their own only after you turn them on.\n\nWorks with the Instagram, TikTok and YouTube accounts you connect. Instagram needs a professional account.",
         "developerName": "Buzzfy",
         "category": "Business & Operations",
         "capabilities": [
@@ -38,9 +55,9 @@
         "privacyPolicyURL": "https://buzzfy.co/privacy-policy",
         "termsOfServiceURL": "https://buzzfy.co/terms-of-service",
         "defaultPrompt": [
-          "How did my last 5 reels do compared with my usual?",
-          "Which comments on my latest reel still need a reply?",
-          "When is my audience most active this week?"
+          "Check my last YouTube video's retention and thumbnail click rate, then tell me what to change to get more views",
+          "Find what worked in my best Reels this month, then plan and schedule next week's Instagram posts around it",
+          "Take my best Reel this month and post it to TikTok and YouTube Shorts, with a title that fits each one"
         ],
         "brandColor": "#111111",
         "brandColorDark": "#F5C518",
@@ -50,6 +67,24 @@
       "review": {
         "test_cases": {
           "positive": [
+            {
+              "description": "A YouTube video checkup.",
+              "prompt": "Check my last YouTube video's retention and thumbnail click rate, then tell me what to change to get more views",
+              "tools_triggered": "yt_videos, yt_analytics, yt_reports",
+              "expected_behavior": "Gives the video's views, average percent watched, where viewers stop watching and its thumbnail click rate next to the channel's other videos, then the one thing to change first. The first thumbnail report can take up to 48 hours; until then it says so and answers from the rest. If YouTube isn't connected, it gives a link to connect it."
+            },
+            {
+              "description": "Compare the latest TikToks.",
+              "prompt": "Show where people stop watching my last 5 TikToks, what the best one did differently, and what to post next.",
+              "tools_triggered": "tt_videos, tt_video_stats",
+              "expected_behavior": "Compares the posts by share watched, percent who finished and the biggest drop, says what the best one did differently and suggests one next video tied to those numbers. If TikTok isn't connected, it gives a link to connect it."
+            },
+            {
+              "description": "Repost a Reel to TikTok and YouTube, with a preview and the user's approval.",
+              "prompt": "Take my best Reel this month and post it to TikTok and YouTube Shorts, with a title that fits each one",
+              "tools_triggered": "ig_posts, ig_post_stats, social_post, social_schedule",
+              "expected_behavior": "Picks the best Reel from the numbers and asks which to use, writes text for each platform, asks what is still open (who can watch it on YouTube, whether it promotes something on TikTok) and shows a preview for each. Nothing is posted until the user approves."
+            },
             {
               "description": "Post performance against the account's usual.",
               "prompt": "How did my recent posts do compared with my usual?",
@@ -113,7 +148,7 @@
         "demo_recording_url": "https://www.youtube.com/watch?v=V3YHQC5lQIs"
       },
       "publication": {
-        "release_notes": "Adds five skills: best-time-to-post (your best posting window and three slots for this week, from when your own followers are online), comment-analysis (sorts every comment from a period you choose by mood, type and topic into a report), brand-voice (learns how your account writes and drafts replies in that tone), viral-format-breakdown (breaks down the format of an account whose reels follow one concept, so you can make it your own) and plan-and-make-ai-video (plans a video in a format that works and makes it with your approval at every step)."
+        "release_notes": "Buzzfy now covers Instagram, TikTok and YouTube. Adds eight skills: youtube-video-checkup (retention, thumbnail click rate and what to change first), youtube-thumbnail-fix (finds the video that is seen a lot but clicked least, makes a better thumbnail and sets it once you approve), youtube-next-videos (five ideas from the searches that bring people to your channel), tiktok-video-checkup (where people stop watching and what to post next), tiktok-week-plan (three TikToks with songs cleared for commercial use and times to post), tiktok-comment-cleanup (replies in your voice, spam hidden once you approve), weekly-review (Instagram, TikTok and YouTube in one review) and repost-my-best-reel (your best Reel on TikTok and YouTube Shorts, with text that fits each)."
       }
     }
   }
