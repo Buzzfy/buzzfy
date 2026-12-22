@@ -2,9 +2,9 @@
 
 [![smithery badge](https://smithery.ai/badge/bugra/buzzfy)](https://smithery.ai/servers/bugra/buzzfy)
 
-![Buzzfy](assets/icon.svg)
+<img src="assets/logo.png" alt="Buzzfy" width="128">
 
-Buzzfy is a hosted social media management MCP server. It connects Claude, ChatGPT, Claude Code, Codex, Cursor, Grok or any app that supports remote MCP to your own Instagram, TikTok and YouTube accounts through each platform's official API. Your AI can read your analytics, comments and Instagram DMs, reply, publish and schedule after you approve a preview, make thumbnails, and look up what works in your niche. It also posts videos to Facebook Pages, Threads, LinkedIn and Bluesky.
+Buzzfy is a hosted social media management MCP server. It connects Claude, ChatGPT, Claude Code, Codex, Cursor, Grok or any app that supports remote MCP to your own Instagram, TikTok and YouTube accounts through each platform's official API. Your AI can read your analytics, comments and Instagram DMs, reply, publish and schedule after you approve a preview, and look up what works in your niche. It also posts videos to Facebook Pages, Threads, LinkedIn and Bluesky.
 
 - **Server URL:** `https://mcp.buzzfy.co/mcp` (remote MCP, streamable HTTP)
 - **Sign-in:** OAuth with a Buzzfy account. You don't create a Meta developer app or paste an access token or API key.
@@ -12,7 +12,7 @@ Buzzfy is a hosted social media management MCP server. It connects Claude, ChatG
 - **Needs:** the accounts you want to use. Instagram has to be a professional account (Creator or Business). Reel search works without one.
 - **Docs:** [buzzfy.co/mcp](https://buzzfy.co/mcp) · [Tool reference](https://buzzfy.co/mcp/tools) · [Changelog](https://buzzfy.co/mcp/changelog)
 
-This repo also holds the Buzzfy plugin for Claude, Cursor and Grok Build: the server config plus skills that teach the AI how to use it well.
+This branch holds the Buzzfy plugin for Claude: the server config plus skills that teach the AI how to use it well. The [main branch](https://github.com/Buzzfy/buzzfy) has the version for the other apps.
 
 ## Install
 
@@ -101,7 +101,7 @@ The plugin adds these skills to Claude, Cursor and Grok Build.
 | `weekly-review` | "Review my week on Instagram, TikTok and YouTube: what worked, what didn't, and the 3 things to do next week" |
 | `repost-my-best-reel` | "Take my best Reel this month and post it to TikTok and YouTube Shorts, with a title that fits each one" |
 | `youtube-video-checkup` | "Check my last YouTube video's retention and thumbnail click rate, then tell me what to change to get more views" |
-| `youtube-thumbnail-fix` | "Find my YouTube video that gets seen a lot but clicked least, make it a better thumbnail and set it once I approve" |
+| `youtube-thumbnail-fix` | "Find my YouTube video that gets seen a lot but clicked least, plan a better thumbnail and set my new image once I approve" |
 | `youtube-next-videos` | "Use the searches that bring people to my channel to suggest 5 videos, each with a title and an opening line" |
 | `tiktok-video-checkup` | "Show where people stop watching my last 5 TikToks, what the best one did differently, and what to post next" |
 | `tiktok-week-plan` | "Plan 3 TikToks for next week from my best videos, with a song I can use commercially and a time to post each one" |
@@ -116,7 +116,6 @@ The plugin adds these skills to Claude, Cursor and Grok Build.
 | `move-comment-to-dm` | "Move my comment-to-DM automations to Buzzfy." Your keywords and messages are rebuilt on Buzzfy, tested and switched on without anyone getting two DMs. Needs Buzzfy MAX. The same prompt as [buzzfy.co/workflows/move-comment-to-dm](https://buzzfy.co/workflows/move-comment-to-dm). |
 | `brand-voice` | "How does my account sound?" or "Reply to these in my voice." It reads your own DM and comment replies, leaves out your auto-replies and builds a tone-only voice profile, with DMs and comments apart, then drafts replies in that tone. Facts come from you, never from the profile. The same prompt as [buzzfy.co/workflows/brand-voice](https://buzzfy.co/workflows/brand-voice). |
 | `viral-format-breakdown` | "Break down @account's format so I can use it." Your AI fetches the account's last 30 reels with their videos, studies every frame and script on your computer and writes a detailed report plus a plain playbook: the hook, the beats, the set, the camera, the subtitles and what the hits do differently. Needs a paid plan with AI credits and an app that can run code (Claude Code, Cowork). The same prompt as [buzzfy.co/workflows/viral-format-breakdown](https://buzzfy.co/workflows/viral-format-breakdown). |
-| `plan-and-make-ai-video` | "Make my next video in this format." From a format report (or a format you describe) your AI suggests ideas, writes the script for your approval, plans the cast, set, shots and every prompt, then makes the images and video with Buzzfy, with your yes at every step, and ends with simple edit and posting tips. Needs a paid plan with AI credits. The same prompt as [buzzfy.co/workflows/plan-and-make-ai-video](https://buzzfy.co/workflows/plan-and-make-ai-video). |
 | `answer-comments-and-dms` | "Which comments and DMs are still waiting for a reply?" |
 | `publish-and-schedule` | "Schedule these three slides as a carousel for Thursday at 6pm." |
 | `get-started` | "Connect my Instagram" or "Buzzfy says I need to reconnect." |

@@ -1,11 +1,11 @@
 ---
 name: youtube-thumbnail-fix
-description: Find a YouTube video that is shown often but rarely clicked, make a better thumbnail for it and set it after the user approves. Use when the user wants a new or better YouTube thumbnail, or asks which thumbnail gets the fewest clicks.
+description: Find a YouTube video that is shown often but rarely clicked, plan a better thumbnail and set the user's new image after they approve. Use when the user wants to improve or change a YouTube thumbnail, or asks which thumbnail gets the fewest clicks.
 metadata:
   version: "1.0.0"
 ---
 
-<!-- Generated from src/lib/workflows/guide-skills.ts in Buzzfy's app repo by scripts/write-plugin-skills.ts. Edit it there, not here. -->
+<!-- Claude directory version. The main branch has the version for other apps. -->
 
 # YouTube thumbnail fix
 
@@ -17,16 +17,15 @@ metadata:
 
 If YouTube is still preparing the numbers (up to 48 hours after the first request), say so and ask the user to pick a video.
 
-## Make the thumbnail
+## Plan the thumbnail
 
-1. Read the title and description, and ask for a photo of the person or product if one should be in it. Don't invent a face for a real person.
+1. Read the title and description.
 2. Suggest one idea in two lines: what is in the picture, and up to four words of text that add to the title and don't repeat it.
-3. After the user likes the idea, call `buzzfy_image_gen` with one prompt and `size: "2560x1440"`, or `size: "1440x2560"` for a Short. It uses AI credits; the preview shows how many. Make it only after a clear yes.
-4. Get the image with `buzzfy_gen_status` and show it. Change it until the user is happy.
+3. After the user likes the idea, ask them to make the image in the tool they use (2560x1440, or 1440x2560 for a Short) up to 8 MB. Take it as a public link, or upload their file with `ig_media_upload`.
 
 ## Set it
 
-1. Call `yt_set_image` with `place: "thumbnail"`, the `video_id` and the image link.
+1. Call `yt_set_image` with `place: "thumbnail"`, the `video_id` and the image.
 2. Show the preview and set it only after a clear yes. It replaces the old thumbnail, so tell the user to keep a copy of the old one if they may want it back.
 3. Write down today's date and the old click rate, and suggest checking `yt_reports` again after 7 days. Say that other things can move the click rate too.
 
