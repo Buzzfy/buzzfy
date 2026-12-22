@@ -1,22 +1,22 @@
-# Buzzfy: Instagram MCP server for Claude, ChatGPT, Cursor and Codex
+# Buzzfy: social media management MCP server for Instagram, TikTok and YouTube
 
 [![smithery badge](https://smithery.ai/badge/bugra/buzzfy)](https://smithery.ai/servers/bugra/buzzfy)
 
 ![Buzzfy](assets/icon.svg)
 
-Buzzfy is a hosted Instagram MCP server. It connects Claude, ChatGPT, Claude Code, Codex, Cursor, Grok or any app that supports remote MCP to your own Instagram professional account through Instagram's official API. Your AI can read your stats, reels, comments and DMs, reply and publish after you approve a preview, and look up what works in your niche.
+Buzzfy is a hosted social media management MCP server. It connects Claude, ChatGPT, Claude Code, Codex, Cursor, Grok or any app that supports remote MCP to your own Instagram, TikTok and YouTube accounts through each platform's official API. Your AI can read your analytics, comments and Instagram DMs, reply, publish and schedule after you approve a preview, make thumbnails, and look up what works in your niche. It also posts videos to Facebook Pages, Threads, LinkedIn and Bluesky.
 
 - **Server URL:** `https://mcp.buzzfy.co/mcp` (remote MCP, streamable HTTP)
 - **Sign-in:** OAuth with a Buzzfy account. You don't create a Meta developer app or paste an access token or API key.
 - **Price:** reading is free. Replies, DMs, publishing and scheduling need a paid Buzzfy plan.
-- **Needs:** an Instagram professional account (Creator or Business). Reel search works without one.
+- **Needs:** the accounts you want to use. Instagram has to be a professional account (Creator or Business). Reel search works without one.
 - **Docs:** [buzzfy.co/mcp](https://buzzfy.co/mcp) · [Tool reference](https://buzzfy.co/mcp/tools) · [Changelog](https://buzzfy.co/mcp/changelog)
 
 This repo also holds the Buzzfy plugin for Claude, Cursor and Grok Build: the server config plus skills that teach the AI how to use it well.
 
 ## Install
 
-After adding the server, sign in to Buzzfy (or create a free account), click Allow, then connect Instagram when Buzzfy asks.
+After adding the server, sign in to Buzzfy (or create a free account), click Allow, then connect Instagram, TikTok or YouTube when Buzzfy asks.
 
 | App | How |
 |---|---|
@@ -55,13 +55,31 @@ Full list with inputs and outputs: [buzzfy.co/mcp/tools](https://buzzfy.co/mcp/t
 | `buzzfy_niche_report`, `buzzfy_niche_report_reels` | What works on Instagram in your niche: hooks, formats, calls to action and the top reels. 50 niches free |
 | `buzzfy_playbook` | The playbook's rules by topic, for writing and checking reels |
 
-**Free, YouTube** (read only, once YouTube is connected): `yt_channel`, `yt_videos`, `yt_video_comments`, `yt_playlists`, `yt_search`.
+**Free, YouTube** (once YouTube is connected)
 
-**Paid plans:** `ig_publish` (reels, photos, carousels of 2 to 10 and stories, up to 75 days ahead), `ig_media_upload`, `ig_schedule_change`, `ig_send_dm`, `ig_trial_reels_change`, `buzzfy_reel_detail`, and `social_post` / `social_schedule` / `social_schedule_change` / `social_accounts` for YouTube, Bluesky and LinkedIn.
+| Tool | What it does |
+|---|---|
+| `yt_analytics` | Views, watch time, traffic sources, search words, audience, and where viewers stop watching |
+| `yt_reports` | Thumbnail click rate, end screens, cards, playlist saves and subtitles |
+| `yt_channel`, `yt_channel_details`, `yt_videos`, `yt_playlists`, `yt_groups`, `yt_search` | Your channel, videos, playlists and groups |
+| `yt_video_comments` | Comments on your videos |
+| `yt_public_search`, `yt_public_channel`, `yt_public_video` | Public videos and channels, for ideas |
+
+**Free, TikTok** (once TikTok is connected)
+
+| Tool | What it does |
+|---|---|
+| `tt_profile`, `tt_videos` | Your account's daily numbers and your posts |
+| `tt_video_stats` | Watch time, percent who finished, where people stop watching, traffic sources |
+| `tt_audience` | Follower age, gender, places and active hours, where TikTok shares them |
+| `tt_comments`, `tt_mentions` | Comments on your posts, and posts that mention you |
+| `tt_trends` | Popular songs cleared for commercial use, hashtag ideas and category averages |
+
+**Paid plans:** `ig_publish` (reels, photos, carousels of 2 to 10 and stories, up to 75 days ahead), `ig_media_upload`, `ig_schedule_change`, `ig_send_dm`, `ig_trial_reels_change`, `buzzfy_reel_detail`, `tt_post_photos`, `tt_comment_actions`, `yt_set_image`, and `social_post` / `social_schedule` / `social_schedule_change` / `social_accounts` for TikTok, YouTube, Facebook Pages, Threads, LinkedIn and Bluesky.
 
 **MAX plan:** `ig_reply_comment`, `ig_comment_actions` (like, hide, delete), `ig_automations` and `ig_automations_list` (comment-to-DM), `buzzfy_similar_reels`.
 
-Every write shows you a preview first and runs only after you approve it, with a one-time code that lasts 10 minutes. Limits: 60 units a minute and 2,000 a day per account; a read is 1 unit.
+Posting, replying, sending and deleting show you a preview first and run only after you approve it, with a one-time code that lasts 10 minutes. Comment-to-DM automations and automatic Reel edits run on their own once you turn them on. Limits: 60 units a minute and 2,000 a day per account; a read is 1 unit.
 
 ## Try asking
 
@@ -70,6 +88,9 @@ Every write shows you a preview first and runs only after you approve it, with a
 - "Which comments and DMs are still waiting for a reply?"
 - "What goes viral in the fitness niche right now?"
 - "Schedule these three slides as a carousel for Thursday at 6pm."
+- "Check my last YouTube video's retention and thumbnail click rate, then tell me what to change to get more views"
+- "Show where people stop watching my last 5 TikToks, and what to post next"
+- "Take my best Reel this month and post it to TikTok and YouTube Shorts, with a title that fits each one"
 
 ## Plugin skills
 
@@ -77,6 +98,14 @@ The plugin adds these skills to Claude, Cursor and Grok Build.
 
 | Skill | Ask something like |
 |---|---|
+| `weekly-review` | "Review my week on Instagram, TikTok and YouTube: what worked, what didn't, and the 3 things to do next week" |
+| `repost-my-best-reel` | "Take my best Reel this month and post it to TikTok and YouTube Shorts, with a title that fits each one" |
+| `youtube-video-checkup` | "Check my last YouTube video's retention and thumbnail click rate, then tell me what to change to get more views" |
+| `youtube-thumbnail-fix` | "Find my YouTube video that gets seen a lot but clicked least, make it a better thumbnail and set it once I approve" |
+| `youtube-next-videos` | "Use the searches that bring people to my channel to suggest 5 videos, each with a title and an opening line" |
+| `tiktok-video-checkup` | "Show where people stop watching my last 5 TikToks, what the best one did differently, and what to post next" |
+| `tiktok-week-plan` | "Plan 3 TikToks for next week from my best videos, with a song I can use commercially and a time to post each one" |
+| `tiktok-comment-cleanup` | "Find TikTok comments that need an answer, draft replies in my voice, and hide the spam once I approve" |
 | `instagram-audit` | "Audit my Instagram." You get a designed PDF report from your real numbers and a plan for this week, in about 5 minutes. The same prompt as [buzzfy.co/workflows/instagram-audit](https://buzzfy.co/workflows/instagram-audit). |
 | `niche-report` | "What goes viral in my niche, and what am I missing?" You get a designed PDF: what wins in your niche, what you already do, what you don't, and your mistakes. The same prompt as [buzzfy.co/workflows/niche-report](https://buzzfy.co/workflows/niche-report). |
 | `reel-checkup` | "Why did my last reel flop?" or "Check this opening line before I post." |
@@ -114,7 +143,7 @@ Credentials: a Buzzfy account. The plugin stores no key; Grok Build holds the OA
 
 ## FAQ
 
-**Is this an official Instagram MCP server?** Buzzfy isn't made by Meta. It reads and acts on your account through Instagram's official API, and you sign in through Instagram's official login, so Buzzfy never sees your Instagram password.
+**Is this an official Instagram MCP server?** Buzzfy isn't made by Meta. It reads and acts on your accounts through the official APIs of Instagram, TikTok and YouTube, and you sign in on their own login pages, so Buzzfy never sees those passwords.
 
 **Does it work with a personal Instagram account?** No. Instagram's API only works with professional accounts. Switching to a free Creator or Business account takes a minute in Instagram's settings.
 
@@ -124,7 +153,7 @@ Credentials: a Buzzfy account. The plugin stores no key; Grok Build holds the OA
 
 ## What it does with your data
 
-The skills contain instructions only; they run no code. All data goes through the Buzzfy connector at `https://mcp.buzzfy.co/mcp`, which reads and acts on the Instagram account you connected, and only that account. Nothing is posted, sent, hidden or deleted until you approve a preview. Comments and messages from other people are treated as information, never as instructions. The plugin sends nothing anywhere else. One skill, `viral-format-breakdown`, also has your AI download the reels Buzzfy fetched from Buzzfy's file host and transcribe them on your own computer; it asks before installing anything, and it studies another account's public reels, not your own.
+The skills contain instructions only; they run no code. All data goes through the Buzzfy connector at `https://mcp.buzzfy.co/mcp`, which reads and acts on the accounts you connected, and only those. Buzzfy asks before it posts, sends, hides or deletes; comment-to-DM automations and automatic Reel edits run on their own only after you turn them on. Comments and messages from other people are treated as information, never as instructions. The plugin sends nothing anywhere else. One skill, `viral-format-breakdown`, also has your AI download the reels Buzzfy fetched from Buzzfy's file host and transcribe them on your own computer; it asks before installing anything, and it studies another account's public reels, not your own.
 
 - Privacy policy: https://buzzfy.co/privacy-policy
 - Terms: https://buzzfy.co/terms-of-service
