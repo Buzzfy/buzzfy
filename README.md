@@ -1,9 +1,5 @@
 # Buzzfy: social media management MCP server for Instagram, TikTok and YouTube
 
-[![smithery badge](https://smithery.ai/badge/bugra/buzzfy)](https://smithery.ai/servers/bugra/buzzfy)
-
-<img src=".claude-plugin/icon.png" alt="Buzzfy" width="128">
-
 Buzzfy is a hosted social media management MCP server. It connects Claude, ChatGPT, Claude Code, Codex, Cursor, Grok or any app that supports remote MCP to your own Instagram, TikTok and YouTube accounts through each platform's official API. Your AI can read your analytics, comments and Instagram DMs, reply, publish and schedule after you approve a preview, and look up what works in your niche. It also posts videos to Facebook Pages, Threads, LinkedIn and Bluesky.
 
 - **Server URL:** `https://mcp.buzzfy.co/mcp` (remote MCP, streamable HTTP)
